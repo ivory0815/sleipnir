@@ -13,6 +13,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['tests/**/*.test.ts'],
+    setupFiles: ['tests/noNetwork.ts'],
     // Ganze Welten zu bauen dauert auf einem ausgelasteten Rechner länger als die üblichen 5 s.
     testTimeout: 30_000,
   },

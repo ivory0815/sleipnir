@@ -583,7 +583,8 @@ export function createRideView({ services, sensors, demo, course, settings, prev
     setText(lapName, course.name);
     setText(lapPlace, turnAt !== null ? (course.wrap(position) < turnAt ? 'hin' : 'zurück') : course.loop ? `Runde ${Math.floor(position / course.length) + 1}` : `noch ${formatNumber(Math.max(0, course.length - position) / 1000, 1)} km`);
 
-    setText(setting, mode === 'sim' ? `Steigung ${settings.gradeStrength} %` : `${session.targetWatts} W`);
+    setText(setting, mode === 'sim' ? `${settings.gradeStrength} %` : `${session.targetWatts} W`);
+    setting.dataset['label'] = mode === 'sim' ? 'Steigung' : 'Ziel';
     flatter.disabled = settings.gradeStrength <= 0;
     steeper.disabled = settings.gradeStrength >= 100;
     fuelHint.set(held ? null : fuel.current);

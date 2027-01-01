@@ -1423,8 +1423,16 @@ details ol {
   font-size: 1.5rem;
 }
 
+.setting-value::before {
+  content: attr(data-label);
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
 .control:has(> :nth-child(3):last-child) .step {
-  flex-basis: 120px;
+  flex-basis: 100px;
   font-size: 2.5rem;
 }
 
