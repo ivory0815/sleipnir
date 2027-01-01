@@ -8,8 +8,8 @@ import { join } from 'node:path';
 const ALLOWED_IN_JS = [
   // Kartendaten und Höhenkacheln, nur beim GPX-Import. Eigene Adressen aus VITE_… kommen dazu.
   /^https:\/\/overpass-api\.de\/api\/interpreter$/,
-  /^https:\/\/s3\.amazonaws\.com\/elevation-tiles-prod\/terrarium$/,
-  ...[process.env.VITE_OVERPASS_URL, process.env.VITE_ELEVATION_URL].filter(Boolean).map((url) => new RegExp(`^${url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`)),
+  /^https:\/\/s3\.amazonaws\.com\/elevation-tiles-prod\/terrarium(\/|$)/,
+  ...[process.env.VITE_OVERPASS_URL, process.env.VITE_ELEVATION_URL].filter(Boolean).map((url) => new RegExp(`^${url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\/|$)`)),
   /^https?:\/\/www\.w3\.org\//,
   // Namensräume in der TCX-Datei, nur Bezeichner.
   /^http:\/\/www\.garmin\.com\/xmlschemas\//,
