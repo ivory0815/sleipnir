@@ -2,7 +2,7 @@
 
 Indoor-Cycling im Browser für Smart-Trainer mit **Bluetooth FTMS**: 3D-Strecken, eigene GPX-Touren, Intervalltrainings. Gemacht für das iPad im Querformat (Bluefy), läuft auch in Chrome.
 
-> **Ehrlich vorab: Diese Fassung ist nie mit einer echten Smart-Rolle getestet worden.** Die FTMS-Steuerung ist nach der Bluetooth-Spezifikation gebaut und nur gegen nachgebaute Geräte geprüft. Beim ersten Mal vorsichtig fahren und die [Testliste](CLAUDE.md#testliste-am-echten-gerät) durchgehen.
+> **Diese Fassung ist nie mit einer echten Smart-Rolle getestet worden.** Die FTMS-Steuerung ist nach der Bluetooth-Spezifikation gebaut und nur gegen nachgebaute Geräte geprüft. Beim ersten Mal vorsichtig fahren und die [Testliste](CLAUDE.md#testliste-am-echten-gerät) durchgehen.
 
 ## Was sie kann
 
