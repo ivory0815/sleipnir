@@ -1,0 +1,2062 @@
+:root {
+  color-scheme: dark;
+  --bg: #0e1518;
+  --panel: #172226;
+  --raised: #22323a;
+  --line: #2f434c;
+  --text: #edf3f2;
+  --muted: #a3b5b8;
+  --accent: #f2a541;
+  --accent-text: #221503;
+  --good: #6fd09a;
+  --busy: #f2c94c;
+  --bad: #ff8a75;
+  --demo: #9db8ff;
+  --radius: 14px;
+  font-family: -apple-system, system-ui, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+#app,
+.page {
+  height: 100%;
+}
+
+.diagnostics {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 12px calc(16px + env(safe-area-inset-bottom));
+  border-right: 1px solid var(--line);
+}
+
+h1 {
+  padding: 0 12px;
+  font-size: 1.25rem;
+}
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tabs button {
+  min-height: 56px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.0625rem;
+  text-align: left;
+}
+
+.tabs button[aria-selected='true'] {
+  background: var(--raised);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.mini {
+  margin-top: auto;
+  padding: 0 12px;
+  color: var(--muted);
+}
+
+.mini strong {
+  color: var(--text);
+  font-size: 1.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+main {
+  overflow-y: auto;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  -webkit-overflow-scrolling: touch;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.grid.sensors {
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+}
+
+.stack {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+h2 {
+  font-size: 1.125rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+[data-tone='good'] {
+  --tone: var(--good);
+}
+[data-tone='busy'] {
+  --tone: var(--busy);
+}
+[data-tone='bad'] {
+  --tone: var(--bad);
+}
+[data-tone='demo'] {
+  --tone: var(--demo);
+}
+.badge[data-tone] {
+  color: var(--tone, var(--muted));
+}
+
+.reading {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.value.large {
+  font-size: clamp(6rem, 15vw, 11rem);
+}
+
+.value.small {
+  font-size: 4rem;
+}
+
+.unit {
+  color: var(--muted);
+  font-size: 1.375rem;
+}
+
+.message {
+  color: var(--busy);
+}
+
+.hint,
+.label {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.hint {
+  overflow-wrap: anywhere;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px 16px;
+}
+
+.facts dt,
+.environment dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.facts dd {
+  overflow-wrap: anywhere;
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.button,
+.segmented button {
+  min-height: 52px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.button:active {
+  filter: brightness(1.2);
+}
+
+.button:disabled {
+  opacity: 0.4;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.segmented {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+}
+
+.segmented button {
+  padding: 0 8px;
+  border-radius: 0;
+}
+
+.segmented button:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+.segmented button:last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+.segmented button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  color: var(--muted);
+}
+
+.check input {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  accent-color: var(--accent);
+}
+
+code,
+time {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.875rem;
+}
+
+.services {
+  display: grid;
+  gap: 14px;
+}
+
+.service ul,
+.log,
+.attempts {
+  list-style: none;
+}
+
+.service li {
+  padding: 4px 0;
+}
+
+.props {
+  color: var(--muted);
+}
+
+.log {
+  max-height: 340px;
+  overflow-y: auto;
+  font-size: 0.9375rem;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.log li {
+  display: grid;
+  grid-template-columns: 110px 170px minmax(120px, 230px) minmax(0, 1fr);
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+
+.log.notes {
+  max-height: none;
+}
+
+.log.notes li {
+  grid-template-columns: 110px 100px minmax(0, 1fr);
+}
+
+.log time,
+.log .source {
+  color: var(--muted);
+}
+
+.steps {
+  padding-left: 1.3em;
+}
+
+.steps li + li {
+  margin-top: 8px;
+}
+
+.grid.scene {
+  grid-template-columns: minmax(0, 1fr) 300px;
+  height: 100%;
+}
+
+.stage {
+  position: relative;
+  height: 100%;
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #1b2c38;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stage-message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 32px;
+  font-size: 1.125rem;
+  text-align: center;
+}
+
+.attempts {
+  display: grid;
+  gap: 16px;
+}
+
+.attempts li {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 2px solid var(--tone, var(--line));
+  overflow-wrap: anywhere;
+}
+
+.export-text {
+  width: 100%;
+  height: 260px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, Menlo, monospace;
+  /* Unter 16px zoomt iOS beim Antippen in das Feld. */
+  font-size: 1rem;
+}
+
+.environment {
+  display: grid;
+  gap: 12px;
+}
+
+.environment dd {
+  color: var(--tone, var(--text));
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Startseite, Einstellungen, Zusammenfassung */
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  padding: calc(18px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right))
+    calc(18px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));
+  -webkit-overflow-scrolling: touch;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar h1 {
+  padding: 0;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.button.big {
+  min-height: 68px;
+  padding: 0 28px;
+  font-size: 1.375rem;
+}
+
+.sensor-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 132px;
+  gap: 6px 16px;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sensor-row .message {
+  grid-column: 1 / -1;
+}
+
+.row-reading {
+  color: var(--muted);
+}
+
+.row-value {
+  color: var(--text);
+  font-size: 2.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fields {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 4px 12px;
+  align-items: center;
+}
+
+.field-input {
+  display: grid;
+  grid-template-columns: 124px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.field-input input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.field-input input[aria-invalid] {
+  border-color: var(--bad);
+}
+
+.field-input .unit {
+  font-size: 1rem;
+}
+
+.field-error {
+  grid-column: 1 / -1;
+}
+
+details summary {
+  min-height: 44px;
+  align-content: center;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+details ol {
+  display: grid;
+  gap: 6px;
+  margin: 4px 0 10px;
+  padding-left: 1.4em;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 16px;
+}
+
+.summary dt {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.summary dd {
+  font-size: 1.625rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Gespeicherte Fahrten */
+.button.danger {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.recovery .card {
+  border: 2px solid var(--accent);
+}
+
+.save {
+  border-left: 6px solid var(--tone, var(--line));
+}
+
+.save .button {
+  align-self: start;
+}
+
+.share {
+  display: grid;
+  gap: 12px;
+}
+
+.share .hint {
+  overflow-wrap: anywhere;
+}
+
+.grid.history {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.rides {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+
+.ride-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px 72px 72px 104px;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 60px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.ride-row strong {
+  text-align: left;
+}
+
+.ride-row small {
+  display: block;
+  overflow: hidden;
+  color: var(--muted);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Streckenauswahl */
+.routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+}
+
+.routes li {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+}
+
+.route {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+
+.route strong {
+  overflow: hidden;
+  font-size: 1.125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.route[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.route-kind {
+  color: var(--muted);
+}
+
+.route .profile,
+.route-facts {
+  grid-column: 1 / -1;
+}
+
+.route .profile {
+  height: 60px;
+}
+
+.route-facts {
+  font-variant-numeric: tabular-nums;
+}
+
+.route-map {
+  flex-basis: 100%;
+}
+
+.ride-tag {
+  color: var(--demo);
+}
+
+.chart {
+  display: grid;
+  gap: 10px;
+}
+
+.chart-area {
+  position: relative;
+  height: 150px;
+}
+
+.chart-area svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.chart-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: rgb(23 34 38 / 80%);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-empty {
+  position: absolute;
+  inset: 40% 0 auto;
+  text-align: center;
+}
+
+.chart-axis {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Höhenprofil */
+.profile {
+  position: relative;
+  height: 76px;
+}
+
+.profile svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.profile-area {
+  fill: #35505a;
+}
+
+.profile-done {
+  fill: var(--accent);
+  opacity: 0.55;
+  clip-path: inset(0 100% 0 0);
+}
+
+.profile-line {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.profile-marker {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.profile-marker.ghost {
+  background: #8fe3f5;
+}
+
+/* Fahrt */
+.ride {
+  position: relative;
+  overflow: hidden;
+  background: #cfdcd8;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.ride-stage,
+.ride-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ride-stage-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(520px, 80%);
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+/* Dunkle Glasflächen ohne Weichzeichner: Der kostet über WebGL in jedem Bild Zeit. */
+.ride-values,
+.ride-trip,
+.ride-fps,
+.ride-ghost,
+.ride-panel {
+  background: linear-gradient(160deg, rgb(12 28 33 / 74%), rgb(8 17 21 / 62%));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 9%);
+}
+
+.ride-values {
+  position: absolute;
+  top: calc(14px + env(safe-area-inset-top));
+  left: calc(14px + env(safe-area-inset-left));
+  display: grid;
+  gap: 8px;
+  width: 248px;
+  padding: 12px 16px 12px;
+  border-left: 6px solid var(--zone, var(--accent));
+  border-radius: 6px var(--radius) var(--radius) 6px;
+}
+
+.ride-trip {
+  position: absolute;
+  top: calc(14px + env(safe-area-inset-top));
+  right: calc(14px + env(safe-area-inset-right));
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 22px;
+  padding: 8px 18px 10px;
+  border-radius: var(--radius);
+}
+
+/* Unter der Karte: Abstand zum Geist, darunter die Bildrate */
+.ride-side {
+  position: absolute;
+  top: calc(276px + env(safe-area-inset-top));
+  right: calc(14px + env(safe-area-inset-right));
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+}
+
+.ride-ghost {
+  --tone: var(--text);
+  min-width: 168px;
+  padding: 8px 16px 10px;
+  border-right: 6px solid var(--tone);
+  border-radius: var(--radius) 6px 6px var(--radius);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ride-ghost[data-state='ahead'] {
+  --tone: #7fdca8;
+}
+
+.ride-ghost[data-state='behind'] {
+  --tone: #ffa06b;
+}
+
+.ghost-seconds {
+  display: block;
+  color: var(--tone);
+  font-size: 3.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.ghost-meters {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.ghost-place {
+  color: var(--tone);
+  font-weight: 700;
+}
+
+/* Abstände nebeneinander: Tempomacher links, Geist rechts */
+.ride-gaps {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+/* Comic: Papier, Tuschelinie, harter Schatten */
+.comic {
+  --ink: #1c2447;
+  --good-ink: #0d7a3f;
+  --bad-ink: #c2410c;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fffaf0;
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--ink);
+}
+
+.ride-pacers {
+  display: grid;
+  flex: none;
+  gap: 5px;
+  width: 212px;
+  padding: 7px 8px;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.pacer-row {
+  display: grid;
+  grid-template-columns: 44px 14px minmax(0, 1fr) auto;
+  gap: 5px;
+  align-items: center;
+}
+
+.pacer-row[data-state='ahead'] .pacer-arrow {
+  color: var(--good-ink);
+}
+
+.pacer-row[data-state='behind'] .pacer-arrow {
+  color: var(--bad-ink);
+}
+
+.pacer-row strong {
+  font-size: 1.0625rem;
+  text-align: right;
+}
+
+.pacer-arrow {
+  text-align: center;
+}
+
+.pacer-seconds {
+  min-width: 38px;
+  font-size: 0.9375rem;
+  text-align: right;
+}
+
+.pacer-badge {
+  display: inline-block;
+  min-width: 44px;
+  min-height: 26px;
+  border: 2px solid #1c2447;
+  border-radius: 8px;
+  color: #1c2447;
+  font-weight: 800;
+  line-height: 22px;
+  text-align: center;
+}
+
+.pacer-wind {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #8fdcff;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+/* Segment: links neben der Karte, rechts der Ansagen */
+.ride-sector {
+  position: absolute;
+  top: calc(94px + env(safe-area-inset-top));
+  right: calc(196px + env(safe-area-inset-right));
+  display: grid;
+  gap: 2px;
+  width: 204px;
+  padding: 7px 12px 9px;
+  background: #fff1b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.ride-sector[data-phase='run'] {
+  background: #fffaf0;
+}
+
+.ride-sector[data-phase='done'][data-state='ahead'] {
+  background: #a9efbf;
+}
+
+.sector-name {
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.sector-main {
+  font-size: 2.375rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.sector-note {
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: pre-line;
+}
+
+.ride-sector[data-phase='soon'] .sector-note {
+  font-size: 0.9375rem;
+}
+
+.ride-sector[data-state='ahead'] .sector-note {
+  color: var(--good-ink);
+}
+
+.ride-sector[data-phase='done'][data-state='ahead'] .sector-note {
+  color: inherit;
+}
+
+.ride-sector[data-state='behind'] .sector-note {
+  color: var(--bad-ink);
+}
+
+.sector-bar {
+  height: 10px;
+  margin-top: 3px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.sector-bar span {
+  display: block;
+  height: 100%;
+  background: #ff9d2e;
+}
+
+/* Startseite: Training und Tempomacher in einer Karte */
+.card.choices {
+  gap: 8px;
+  padding: 14px 18px;
+}
+
+.choices .workout-choice {
+  display: flex;
+  gap: 12px;
+}
+
+.choices .button {
+  min-width: 176px;
+}
+
+.wide-actions .button {
+  flex: 1;
+}
+
+/* Tempomacher wählen */
+.pacer-choice {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 8px 12px;
+  align-items: center;
+}
+
+.pacer-choice .row-text {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.pacer-choice .stepper {
+  grid-column: 1 / -1;
+}
+
+/* Segmente mit Bestzeiten */
+.sectors {
+  display: grid;
+  font-variant-numeric: tabular-nums;
+  list-style: none;
+}
+
+.sectors li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 16px;
+  align-items: center;
+  min-height: 56px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+
+.sectors small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.sector-best {
+  min-width: 130px;
+  text-align: right;
+}
+
+.sector-best strong {
+  font-size: 1.25rem;
+}
+
+.sector-medal {
+  padding: 2px 10px;
+  border-width: 2px;
+  background: #ffd84d;
+  box-shadow: 2px 2px 0 var(--ink);
+  font-weight: 800;
+}
+
+.profile-sector {
+  fill: #ffc933;
+  opacity: 0.28;
+}
+
+.profile-sector.stretch {
+  fill: #8fdcff;
+}
+
+.ghost-choice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.segmented button:disabled {
+  opacity: 0.4;
+}
+
+.ride-fps {
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: pre-line;
+}
+
+.metric {
+  min-width: 0;
+}
+
+.metric-label {
+  color: #c9d6d7;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.metric-value {
+  font-size: 3.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.metric-value span {
+  margin-left: 8px;
+  color: #c9d6d7;
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.metric-value span:empty {
+  display: none;
+}
+
+.metric.main .metric-value {
+  color: var(--zone, #ffb554);
+  font-size: 5rem;
+}
+
+.zone-bar {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: 9px;
+  margin-top: 8px;
+}
+
+.zone-bar > span:first-child {
+  border-radius: 5px 0 0 5px;
+}
+
+.zone-bar > span:nth-last-child(2) {
+  border-radius: 0 5px 5px 0;
+}
+
+.zone-pointer {
+  position: absolute;
+  top: -4px;
+  width: 5px;
+  height: 17px;
+  margin-left: -2.5px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgb(8 17 21 / 80%);
+  transition: left 0.25s linear;
+}
+
+.zone-name {
+  margin-top: 6px;
+  color: var(--zone, var(--text));
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Umriss der Runde, frei über der Szene */
+.ride-map {
+  position: absolute;
+  top: calc(98px + env(safe-area-inset-top));
+  right: calc(14px + env(safe-area-inset-right));
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(12 28 33 / 70%) 55%, rgb(8 17 21 / 46%));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 12%);
+}
+
+.ride-map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.map-edge,
+.map-road,
+.map-done {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map-edge {
+  stroke: rgb(0 0 0 / 55%);
+  stroke-width: 6;
+}
+
+.map-road {
+  stroke: #e7eeee;
+  stroke-width: 3;
+}
+
+.map-done {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.map-start {
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+
+.map-halo {
+  fill: rgb(8 17 21 / 85%);
+  stroke: var(--accent);
+  stroke-width: 1.4;
+}
+
+.map-ghost {
+  fill: #8fe3f5;
+  stroke: rgb(8 17 21 / 85%);
+  stroke-width: 1.6;
+}
+
+.map-pacer {
+  stroke: rgb(8 17 21 / 85%);
+  stroke-width: 1.6;
+}
+
+.map-rider path {
+  fill: #fff;
+}
+
+.metric-note {
+  margin-top: 2px;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.metric-note:empty {
+  display: none;
+}
+
+.metric-note.warning {
+  color: var(--busy);
+}
+
+.metric.minor .metric-value {
+  font-size: 2.125rem;
+  letter-spacing: -0.02em;
+}
+
+.metric.minor .metric-value span {
+  margin-left: 5px;
+  font-size: 1rem;
+}
+
+.ride-notice {
+  position: absolute;
+  top: calc(14px + env(safe-area-inset-top));
+  left: calc(50% - 45px);
+  max-width: 500px;
+  padding: 8px 18px;
+  border-radius: 10px;
+  background: var(--busy);
+  color: var(--accent-text);
+  font-weight: 600;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.ride-notice.info {
+  padding: 6px 14px;
+  background: rgb(10 20 24 / 66%);
+  color: #c4d3ff;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.ride-bottom {
+  position: absolute;
+  right: calc(14px + env(safe-area-inset-right));
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  left: calc(14px + env(safe-area-inset-left));
+  display: grid;
+  grid-template-columns: 590px minmax(0, 1fr) 124px;
+  gap: 12px;
+}
+
+.ride-panel {
+  min-width: 0;
+  padding: 10px;
+  border-radius: var(--radius);
+}
+
+.power-panel {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.power-panel .segmented button {
+  min-height: 76px;
+}
+
+.control {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.setting-value {
+  flex: 1;
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.button.step {
+  flex: 0 0 68px;
+  min-height: 76px;
+  padding: 0;
+  font-size: 1.5rem;
+}
+
+.control:has(> :nth-child(3):last-child) .step {
+  flex-basis: 120px;
+  font-size: 2.5rem;
+}
+
+.profile-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ahead-chart {
+  height: 48px;
+  margin-top: 4px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.ahead-chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lap-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.lap {
+  display: flex;
+  gap: 6px;
+  max-width: 260px;
+  white-space: nowrap;
+}
+
+.lap-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-panel .profile {
+  height: 20px;
+}
+
+.profile-panel .profile-marker {
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+}
+
+.button.pause {
+  height: 100%;
+  font-size: 1.375rem;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.ride-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(14 21 24 / 60%);
+}
+
+.ride-overlay .card {
+  width: min(620px, 92%);
+}
+
+.ride-overlay h2 {
+  font-size: 1.75rem;
+}
+
+/* Trinken, Elektrolyte, Snack: gleicher Platz wie die Ansage, kleiner und ruhiger. */
+.ride-fuel {
+  position: absolute;
+  top: calc(64px + env(safe-area-inset-top));
+  left: calc(50% - 45px);
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  max-width: 460px;
+  padding: 8px 18px 9px;
+  border-left: 5px solid #8fd8e8;
+  border-radius: 10px;
+  background: rgb(8 17 21 / 76%);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  transform: translateX(-50%);
+}
+
+.ride-fuel p {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.ride-fuel strong {
+  color: #8fd8e8;
+}
+
+.pause-options {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px 16px;
+  align-items: center;
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr) 92px;
+  gap: 14px;
+  align-items: center;
+  min-height: 48px;
+}
+
+.slider input {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.slider output {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.sound-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sound-wide {
+  grid-column: 1 / -1;
+}
+
+/* Musik */
+.cover {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.cover svg {
+  width: 50%;
+  height: 50%;
+}
+
+.cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Trainings */
+.workout-choice {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.workout-choice p {
+  display: grid;
+  min-width: 0;
+}
+
+.workout-choice strong {
+  overflow: hidden;
+  font-size: 1.125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workout-choice span {
+  color: var(--muted);
+}
+
+.workout-choice .button {
+  flex: none;
+}
+
+.workout-profile {
+  position: relative;
+  height: 60px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.workout-profile svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.workout-actual {
+  fill: #fff;
+}
+
+.workout-done {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-right: 3px solid #fff;
+  background: rgb(8 17 21 / 62%);
+}
+
+.route .workout-profile {
+  grid-column: 1 / -1;
+}
+
+.stepper,
+.editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.stepper .button.step {
+  flex: 0 0 76px;
+  min-height: 64px;
+  font-size: 1.25rem;
+}
+
+.stepper .button:not(.step) {
+  min-height: 64px;
+}
+
+.editor-total {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-field {
+  display: grid;
+  gap: 4px;
+}
+
+.text-field label {
+  color: var(--muted);
+}
+
+.text-field input {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.25rem;
+}
+
+.editor-list,
+.editor-inner {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+
+.editor-inner {
+  margin: 8px 0 0 28px;
+}
+
+.editor-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px 112px 80px;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  min-height: 60px;
+  padding: 0 14px;
+  border: 2px solid var(--line);
+  border-left: 8px solid var(--zone, var(--line));
+  border-radius: 10px;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  touch-action: manipulation;
+}
+
+.editor-row.group {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.editor-row strong {
+  text-align: left;
+}
+
+.editor-row[aria-pressed='true'] {
+  border-color: var(--accent);
+  border-left-color: var(--zone, var(--accent));
+}
+
+.editor-detail {
+  position: sticky;
+  top: 0;
+}
+
+.editor-line {
+  display: grid;
+  gap: 8px;
+}
+
+.workout-laps {
+  display: grid;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+  list-style: none;
+}
+
+.workout-laps li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 100px 60px 60px 64px;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  text-align: right;
+}
+
+.workout-laps li span:first-child {
+  text-align: left;
+}
+
+.workout-laps li[data-complete='false'] {
+  color: var(--busy);
+}
+
+/* Training in der Fahrt: oben zwischen Messwerten und Fahrtdaten */
+.training-column {
+  position: absolute;
+  top: calc(14px + env(safe-area-inset-top));
+  left: calc(274px + env(safe-area-inset-left));
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  width: 484px;
+}
+
+.training-panel {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 14px 12px;
+  border-radius: var(--radius);
+  background: rgb(8 17 21 / 78%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 9%);
+}
+
+.training-head,
+.training-next {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+
+.training-head strong,
+.training-next span {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.training-head span,
+.training-next strong {
+  flex: none;
+}
+
+.training-head span {
+  color: #c9d6d7;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.training-panel > * {
+  min-width: 0;
+}
+
+.training-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.15fr;
+  gap: 10px;
+}
+
+.training-cell {
+  min-width: 0;
+}
+
+.training-value {
+  font-size: 3.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.training-value span {
+  margin-left: 5px;
+  color: #c9d6d7;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.training-note {
+  min-height: 1.35em;
+  color: #c9d6d7;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.training-cell[data-state='good'] .training-value,
+.training-cell[data-state='good'] .training-note {
+  color: #7fdca8;
+}
+
+.training-cell[data-state='off'] .training-value,
+.training-cell[data-state='off'] .training-note {
+  color: #ffa06b;
+}
+
+.training-next {
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 8%);
+  font-variant-numeric: tabular-nums;
+}
+
+.training-next strong {
+  font-size: 1.375rem;
+}
+
+.training-next span {
+  font-size: 0.9375rem;
+}
+
+.training-next[data-phase='soon'] {
+  border-color: var(--accent);
+}
+
+.training-next[data-phase='done'] {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.training-panel .workout-profile {
+  height: 36px;
+}
+
+/* Rechts unten über dem Höhenprofil, mit dem Daumen zu erreichen */
+.training-controls {
+  position: absolute;
+  right: calc(14px + env(safe-area-inset-right));
+  bottom: calc(134px + env(safe-area-inset-bottom));
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.training-controls .button {
+  min-width: 84px;
+  min-height: 64px;
+  font-size: 1.125rem;
+}
+
+.training-intensity {
+  min-width: 72px;
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* Hinweise rücken unter das Training */
+.training-column .ride-notice,
+.training-column .ride-fuel {
+  position: static;
+  transform: none;
+}
+
+.training-column .ride-fuel {
+  max-width: 100%;
+}
+
+.curve {
+  padding-top: 8px;
+}
+
+/* Ziele und Erfolge */
+.goal {
+  display: grid;
+  gap: 6px;
+}
+
+.reached {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.reached li {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+/* Hochformat und schmale Fenster: nutzbar, aber nicht das Ziel. */
+@media (max-width: 900px) {
+  .diagnostics {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  nav {
+    flex-flow: row wrap;
+    align-items: center;
+    padding: 10px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tabs {
+    flex-flow: row wrap;
+  }
+
+  .mini {
+    display: none;
+  }
+
+  .grid,
+  .grid.sensors,
+  .grid.scene,
+  .grid.history,
+  .routes {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .stage {
+    height: 420px;
+  }
+
+  .log li,
+  .log.notes li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .ride-notice {
+    top: 100px;
+    left: 50%;
+  }
+
+  .ride-fuel {
+    top: 150px;
+    left: 50%;
+    max-width: 94%;
+  }
+
+  .ride-bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .training-column {
+    top: calc(480px + env(safe-area-inset-top));
+    left: 14px;
+    width: min(484px, calc(100% - 28px));
+  }
+
+  .training-controls {
+    bottom: calc(360px + env(safe-area-inset-bottom));
+  }
+
+  .button.pause {
+    height: 68px;
+  }
+
+  .button.step {
+    flex: 1 1 60px;
+  }
+
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Ladebalken der echten Strecke */
+.load-bar {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 14px;
+  border: 0;
+  border-radius: 7px;
+  overflow: hidden;
+  background: rgb(127 127 127 / 0.3);
+}
+
+.load-bar::-webkit-progress-bar {
+  background: rgb(127 127 127 / 0.3);
+}
+
+.load-bar::-webkit-progress-value {
+  background: #2fb36a;
+}
+
+.load-bar::-moz-progress-bar {
+  background: #2fb36a;
+}
