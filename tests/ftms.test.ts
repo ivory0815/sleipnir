@@ -203,6 +203,14 @@ describe('Rolle über nachgebautes GATT', () => {
     expect(trainer.writes).toEqual([[0x00], [0x07], [0x05, 180, 0]]);
   });
 
+  it('merkt sich nichts, was ohne Verbindung verlangt wurde', async () => {
+    const trainer = createTrainer();
+    trainer.control.drive({ kind: 'erg', watts: 300 });
+    await trainer.source.connect();
+    await run(2000);
+    expect(trainer.writes).toEqual([]);
+  });
+
   it('Status „Kontrolle verloren“ und Antwort „keine Erlaubnis“ führen zu neuer Anforderung', async () => {
     const trainer = createTrainer();
     await trainer.source.connect();

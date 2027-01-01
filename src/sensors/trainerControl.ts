@@ -100,6 +100,8 @@ export class TrainerControl {
 
   /** Was ab jetzt gelten soll. Darf beliebig oft aufgerufen werden. */
   drive(target: TrainerTarget): void {
+    // Ohne Verbindung nur eine laufende Fahrt nachführen: Sonst griffe ein alter Tipp beim nächsten Verbinden.
+    if (!this.link && !this.target) return;
     this.target = target;
     void this.pump();
   }
