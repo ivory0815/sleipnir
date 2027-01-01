@@ -19,6 +19,8 @@ export interface ExportLap {
   averageSpeed: number;
   maxSpeed: number;
   averageCadence: number | null;
+  /** Kurbelumdrehungen; null = ohne Trittfrequenz. */
+  revolutions: number | null;
   maxCadence: number | null;
   averageHeartRate: number | null;
   maxHeartRate: number | null;
@@ -34,7 +36,7 @@ const MIN_SECONDS = 1;
  */
 export function lapsOf({ workout, samples, summary }: Pick<RideRecord, 'workout' | 'samples' | 'summary'>): ExportLap[] {
   const total = summary.seconds;
-  const whole: ExportLap = { ...summary, kind: null, complete: true, until: samples.at(-1)?.t ?? 0 };
+  const whole: ExportLap = { ...summary, revolutions: measure(samples, 0, total).revolutions, kind: null, complete: true, until: samples.at(-1)?.t ?? 0 };
   const cuts: { end: number; last: number; kind: BlockKind | null; complete: boolean }[] = [];
   let next = 0;
   for (const block of workout?.laps ?? []) {
@@ -93,6 +95,7 @@ function measure(samples: readonly RideSample[], from: number, to: number): Omit
     maxSpeed: max.speed,
     averageCadence: sum.cadenceSeconds > 0 ? sum.cadence / sum.cadenceSeconds : null,
     maxCadence: sum.cadenceSeconds > 0 ? max.cadence : null,
+    revolutions: sum.cadenceSeconds > 0 ? sum.cadence / 60 : null,
     averageHeartRate: sum.heartSeconds > 0 ? sum.heart / sum.heartSeconds : null,
     maxHeartRate: sum.heartSeconds > 0 ? max.heart : null,
   };

@@ -150,6 +150,7 @@ export function createFit(record: RideRecord): Uint8Array<ArrayBuffer> {
       [7, 'uint32', laps.length === 1 ? elapsed : Math.max(lapEnd - lapStart, lap.seconds * 1000)],
       [8, 'uint32', lap.seconds * 1000],
       [9, 'uint32', scaled(lap.distance, 100)],
+      [10, 'uint32', lap.revolutions], // total_cycles, bei Endurain die Spalte „Umdrehungen“
       [13, 'uint16', scaled(lap.averageSpeed, 1000)],
       [14, 'uint16', scaled(lap.maxSpeed, 1000)],
       [15, 'uint8', lap.averageHeartRate],
@@ -198,6 +199,7 @@ export function createFit(record: RideRecord): Uint8Array<ArrayBuffer> {
     [7, 'uint32', elapsed],
     [8, 'uint32', timerMs],
     [9, 'uint32', scaled(summary.distance, 100)],
+    [10, 'uint32', laps.some((lap) => lap.revolutions !== null) ? laps.reduce((sum, lap) => sum + (lap.revolutions ?? 0), 0) : null],
     [14, 'uint16', scaled(summary.averageSpeed, 1000)],
     [15, 'uint16', scaled(summary.maxSpeed, 1000)],
     [16, 'uint8', summary.averageHeartRate],
