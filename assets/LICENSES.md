@@ -1,6 +1,6 @@
 # Herkunft und Lizenzen der Dateien in `assets/`
 
-Alles hier ist selbst berechnet oder stammt aus Quellen, die unter **CC0 1.0 Universal** (gemeinfrei, keine Namensnennung nötig) veröffentlicht sind. Landschaft, Häuser, Bäume, Tiere und Bodenbilder der 3D-Ansicht baut die App selbst, ohne fremde Vorlagen.
+Die Angaben zu den Quellen samt Prüfdatum stammen vom ursprünglichen Autor dieser App. Alles hier ist selbst berechnet oder stammt aus Quellen, die unter **CC0 1.0 Universal** (gemeinfrei, keine Namensnennung nötig) veröffentlicht sind. Landschaft, Häuser, Bäume, Tiere und Bodenbilder der 3D-Ansicht baut die App selbst, ohne fremde Vorlagen.
 
 Lizenztext: <https://creativecommons.org/publicdomain/zero/1.0/legalcode>
 
@@ -56,3 +56,12 @@ Liegen nicht im Repository: Die App holt sie beim Import aus den [Terrain Tiles]
 ## Nicht verwendet
 
 Trotz passendem Klang: BigSoundBank (nennt seine Lizenz nur „CC0-like“) und Freesound 618366 (CC0, der Beschreibungstext schränkt die Weitergabe aber ein).
+
+
+## Kartendaten
+
+Liegen nicht im Repository: Die App holt sie beim GPX-Import. **© OpenStreetMap-Mitwirkende**, [Open Database License (ODbL)](https://www.openstreetmap.org/copyright). Die App nennt das dort, wo die Daten zu sehen sind.
+
+## Mitgelieferte Bibliothek
+
+[three.js](https://threejs.org/) (MIT). Der Lizenztext liegt dem Build als `lizenzen.md` bei.
