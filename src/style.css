@@ -2068,3 +2068,11 @@ details ol {
 .load-bar::-moz-progress-bar {
   background: #2fb36a;
 }
+
+.logo {
+  width: 1.25em;
+  height: 1.25em;
+  display: inline-block;
+  margin-right: 0.4em;
+  vertical-align: -0.25em;
+}

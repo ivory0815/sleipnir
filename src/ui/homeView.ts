@@ -1,3 +1,4 @@
+import logo from '../icons/logo.svg';
 import type { Services } from '../app';
 import { errorText, formatDay, formatDuration, formatNumber } from '../lib/format';
 import { GHOST_OPTIONS, originalGhost, type BestPick, type GhostChoice } from '../ride/ghost';
@@ -212,7 +213,7 @@ export function createHomeView(services: Services, settings: Settings, actions: 
       h(
         'header',
         { class: 'topbar' },
-        h('h1', {}, 'Sleipnir'),
+        h('h1', {}, Object.assign(new Image(), { src: logo, alt: '', className: 'logo' }), 'Sleipnir'),
         h(
           'div',
           { class: 'actions' },
